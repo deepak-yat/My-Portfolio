@@ -1,74 +1,82 @@
 import { useEffect, useRef, useState } from 'react';
+import Cover from './Cover';
 import '../styles/Bookshelf.css';
-import '../styles/Cover.css';
+
 const FLIGHT_DURATION = 1500;
 
-function Bookshelf({ onBookSelect }) {
-  const triggerRef = useRef(null);
+function Bookshelf({
+  targetRect,
+  onFlightStart,
+  onFlightComplete,
+}) {  const triggerRef = useRef(null);
   const timeoutRef = useRef(null);
   const [flight, setFlight] = useState(null);
 
-useEffect(() => {
-  document.documentElement.classList.toggle(
-    'golden-dissolve',
-    Boolean(flight)
-  );
 
-  return () => {
-    document.documentElement.classList.remove('golden-dissolve');
-  };
-}, [flight]);
 
 useEffect(() => {
   return () => window.clearTimeout(timeoutRef.current);
 }, []);
 
   const handleBookSelect = () => {
-    if (flight || !triggerRef.current) return;
+if (flight || !triggerRef.current || !targetRect) return;
+const rect = triggerRef.current.getBoundingClientRect();
 
-    const rect = triggerRef.current.getBoundingClientRect();
+const sourceCenterX = rect.left + rect.width / 2;
+const sourceCenterY = rect.top + rect.height / 2;
 
-    // The final size represents a closed, portrait-format hardcover.
-// Final dimensions of one closed cover.
-// The complete Grabfold wrapper is 900px wide.
-const targetWidth = Math.min(
-  450,
-  window.innerWidth * 0.78,
-  window.innerHeight * 0.72 * (400 / 540)
+const targetCenterX = targetRect.left + targetRect.width / 2;
+const targetCenterY = targetRect.top + targetRect.height / 2;
+
+const targetWidth = targetRect.width;
+const targetHeight = targetRect.height;
+
+const uniformScale = Math.min(
+  rect.width / targetWidth,
+  rect.height / targetHeight
 );
 
-const targetHeight = targetWidth * (540 / 400);
-
-    const sourceCenterX = rect.left + rect.width / 2;
-    const sourceCenterY = rect.top + rect.height / 2;
 setFlight({
   id: Date.now(),
 
   sourceX: sourceCenterX,
   sourceY: sourceCenterY,
 
-  deltaX: sourceCenterX - window.innerWidth / 2,
-  deltaY: sourceCenterY - window.innerHeight / 2,
+  startX: sourceCenterX - targetCenterX,
+  startY: sourceCenterY - targetCenterY,
 
-  startScaleX: rect.width / targetWidth,
-  startScaleY: rect.height / targetHeight,
+  startScale: uniformScale,
 
   bookWidth: targetWidth,
   bookHeight: targetHeight,
+
+  targetX: targetCenterX,
+  targetY: targetCenterY,
 });
+
+onFlightStart?.();
     // Fallback in case animation events are interrupted.
-    timeoutRef.current = window.setTimeout(() => {
-      onBookSelect();
-    }, FLIGHT_DURATION + 80);
+ timeoutRef.current = window.setTimeout(() => {
+  completeFlight();
+}, FLIGHT_DURATION + 100);
   };
 
-  const finishFlight = (event) => {
-    // Ignore animation events bubbling from the book's child elements.
-    if (event.target !== event.currentTarget || !flight) return;
+ const completeFlight = () => {
+  window.clearTimeout(timeoutRef.current);
 
-    window.clearTimeout(timeoutRef.current);
-    onBookSelect();
-  };
+  // Remove the animated book and shelf mask.
+  setFlight(null);
+
+  // Tell App.jsx that the book has landed.
+  onFlightComplete?.();
+};
+
+const finishFlight = (event) => {
+  // Ignore animation events bubbling from child elements.
+  if (event.target !== event.currentTarget || !flight) return;
+
+  completeFlight();
+};
 
   return (
     <section
@@ -116,34 +124,7 @@ setFlight({
         <>
           {/* Darkens the entire landing page while the book moves. */}
           <div className="book-flight-backdrop" aria-hidden="true">
-  <div
-    className="golden-particle-burst"
-    style={{
-      '--burst-x': `${flight.sourceX}px`,
-      '--burst-y': `${flight.sourceY}px`,
-    }}
-  >
-    {Array.from({ length: 65 }, (_, index) => {
-  const angle = (index / 65) * Math.PI * 2;
-  const distance = 100 + ((index * 47) % 320);
 
-  const x = Math.cos(angle) * distance;
-  const y = Math.sin(angle) * distance;
-
-  return (
-    <span
-      key={index}
-      className={`golden-particle golden-particle-${index % 4}`}
-      style={{
-        '--particle-x': `${x}px`,
-        '--particle-y': `${y}px`,
-        '--particle-size': `${2 + (index % 4)}px`,
-        '--particle-delay': `${(index % 10) * 20}ms`,
-      }}
-    />
-  );
-})}
-  </div>
 </div>
 
           {/* Independent 3D book travelling toward the centre. */}
@@ -151,65 +132,33 @@ setFlight({
             key={flight.id}
             className="book-flight-layer"
             style={{
-              '--flight-x': `${flight.deltaX}px`,
-              '--flight-y': `${flight.deltaY}px`,
-              '--start-scale-x': flight.startScaleX,
-              '--start-scale-y': flight.startScaleY,
-              '--flight-duration': `${FLIGHT_DURATION}ms`,
-'--book-width': `${flight.bookWidth}px`,
-'--book-height': `${flight.bookHeight}px`,
-            }}
+  '--flight-x': `${flight.startX}px`,
+  '--flight-y': `${flight.startY}px`,
+  '--start-scale': flight.startScale,
+  '--flight-duration': `${FLIGHT_DURATION}ms`,
+  '--book-width': `${flight.bookWidth}px`,
+  '--book-height': `${flight.bookHeight}px`,
+  '--target-x': `${flight.targetX}px`,
+  '--target-y': `${flight.targetY}px`,
+}}
             onAnimationEnd={finishFlight}
             aria-hidden="true"
           >
-            <div className="book-3d">
-<div className="book-face book-front">
-  <article className="book-page cover-page">
-    <div className="cover-frame">
-      <div className="cover-topline">
-        <span>PERSONAL PORTFOLIO · 2026</span>
-        <span>VOL. 01</span>
-      </div>
+<div className="book-3d">
+  <div className="book-face book-front">
+    <Cover variant="front" />
+  </div>
 
-      <div className="cover-main">
-        <p className="cover-eyebrow">
-          SOFTWARE ENGINEER · KOCHI, INDIA
-        </p>
+  <div className="book-face book-back" />
 
-        <h1 className="cover-title">
-          <span>DEEPAK</span>
-          <span>THE TECHY GUY</span>
-        </h1>
+  <div className="book-face book-spine">
+    <span>DEEPAK · THE TECHY GUY</span>
+  </div>
 
-        <span className="cover-ornament" aria-hidden="true">
-          ✳
-        </span>
-
-        <div className="cover-divider" />
-
-        <p className="cover-subtitle">
-          A DEVELOPER'S STORY
-        </p>
-      </div>
-
-      <div className="cover-bottom">
-        <span>CODE · CREATIVITY · CURIOSITY</span>
-        <span>2026</span>
-      </div>
-    </div>
-  </article>
+  <div className="book-face book-pages" />
+  <div className="book-face book-top" />
+  <div className="book-face book-bottom" />
 </div>
-
-              <div className="book-face book-back" />
-
-              <div className="book-face book-spine">
-                <span>DEEPAK · THE TECHY GUY</span>
-              </div>
-
-              <div className="book-face book-pages" />
-              <div className="book-face book-top" />
-              <div className="book-face book-bottom" />
-            </div>
           </div>
         </>
       )}

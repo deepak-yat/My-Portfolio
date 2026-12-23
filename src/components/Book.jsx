@@ -1,5 +1,5 @@
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GrabfoldBook } from 'grabfold/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
@@ -9,9 +9,42 @@ import '../styles/Cover.css';
 import Cover from './Cover';
 import Contents from './Contents';
 import Introduction from './Introduction';
-function Book() {
-  const bookRef = useRef(null);
+function Book({ isVisible = false, onCoverReady }) {
+    const bookRef = useRef(null);
 const [position, setPosition] = useState(-2);
+useEffect(() => {
+  const wrapper = document.querySelector('.grabfold-wrapper');
+
+  if (!wrapper || !onCoverReady) return;
+
+  const measureCover = () => {
+    const cover = wrapper.querySelector(
+      '.cover-page:not(.cover-inside):not(.cover-back)'
+    );
+
+    if (!cover) return;
+
+    const rect = cover.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return;
+
+    onCoverReady(rect);
+  };
+
+  measureCover();
+
+  const observer = new ResizeObserver(measureCover);
+
+  observer.observe(wrapper);
+
+  window.addEventListener('resize', measureCover);
+
+  return () => {
+    observer.disconnect();
+    window.removeEventListener('resize', measureCover);
+  };
+}, [onCoverReady]);
+
 const handleBookClick = (event) => {
   if (
     event.target.closest(
@@ -37,8 +70,11 @@ const handleBookClick = (event) => {
   }
 };
   return (
-    <section className="interactive-book">
-      <div className="book-caption">
+<section
+  className={`interactive-book ${
+    isVisible ? 'book-is-visible' : 'book-is-hidden'
+  }`}
+>      <div className="book-caption">
         <span>AN INTERACTIVE PORTFOLIO</span>
         <span>GRAB · FOLD · EXPLORE</span>
       </div>

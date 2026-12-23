@@ -1,7 +1,7 @@
 
 /* =========================================
    BOOKSHELF SCENE
-========================================= */
+   ========================================= */
 
 .bookshelf-scene {
   position: relative;
@@ -63,7 +63,7 @@
 
 /* =========================================
    CLICKABLE FEATURED BOOK
-========================================= */
+   ========================================= */
 
 .featured-book-hotspot {
   position: absolute;
@@ -188,231 +188,7 @@
 
 /* =========================================
    MASK ORIGINAL BOOK IN THE PHOTOGRAPH
-========================================= */
-
-.featured-book-mask {
-  position: absolute;
-  z-index: 2;
-  left: 47.5%;
-  top: 26.5%;
-  width: 12%;
-  height: 63%;
-
-  background: #160e09;
-
-  clip-path: polygon(
-    0 1%,
-    66% 0,
-    100% 97%,
-    30% 100%
-  );
-
-  animation: book-mask-in 220ms ease forwards;
-  pointer-events: none;
-}
-
-@keyframes book-mask-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 0.98;
-  }
-}
-
-
-
-/* =========================================
-   BOOKSHELF SCENE
-========================================= */
-
-.bookshelf-scene {
-  position: relative;
-  width: 100%;
-  max-width: 680px;
-  min-width: 0;
-  margin-inline: auto;
-}
-
-.bookshelf-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  isolation: isolate;
-  background: #171715;
-}
-
-.bookshelf-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  user-select: none;
-  pointer-events: none;
-}
-
-/* Blend the image into the charcoal page background. */
-
-.bookshelf-vignette {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  pointer-events: none;
-
-  background:
-    linear-gradient(
-      90deg,
-      #171715 0%,
-      transparent 12%,
-      transparent 88%,
-      #171715 100%
-    ),
-    linear-gradient(
-      180deg,
-      #171715 0%,
-      transparent 10%,
-      transparent 85%,
-      #171715 100%
-    ),
-    radial-gradient(
-      ellipse at center,
-      transparent 45%,
-      rgb(0 0 0 / 24%) 75%,
-      #171715 115%
-    );
-}
-
-
-/* =========================================
-   CLICKABLE FEATURED BOOK
-========================================= */
-
-.featured-book-hotspot {
-  position: absolute;
-  z-index: 3;
-  left: 47.5%;
-  top: 26.5%;
-  width: 12%;
-  height: 63%;
-}
-
-.featured-book-trigger {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-
-  padding: 0;
-  border: 0;
-  border-radius: 3px;
-  background: transparent;
-  cursor: pointer;
-
-  clip-path: polygon(
-    0 1%,
-    66% 0,
-    100% 97%,
-    30% 100%
-  );
-}
-
-.book-light-sweep {
-  position: absolute;
-  inset: -30% -100%;
-  pointer-events: none;
-
-  background: linear-gradient(
-    110deg,
-    transparent 35%,
-    rgb(255 222 171 / 8%) 43%,
-    rgb(255 225 181 / 34%) 49%,
-    rgb(255 222 171 / 7%) 55%,
-    transparent 64%
-  );
-
-  opacity: 0;
-  transform: translateX(-70%);
-
-  transition:
-    transform 650ms ease,
-    opacity 300ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .featured-book-hotspot:hover .book-light-sweep {
-    opacity: 1;
-    transform: translateX(70%);
-  }
-}
-
-.featured-book-trigger:focus-visible {
-  outline: 2px solid #e6cfaa;
-  outline-offset: 5px;
-  clip-path: none;
-}
-
-.featured-book-trigger:disabled {
-  cursor: default;
-}
-
-/* Hover invitation. */
-
-.book-hover-hint {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  top: 32%;
-
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-
-  width: max-content;
-  max-width: 200px;
-  padding: 11px 14px;
-
-  border: 1px solid rgb(230 207 170 / 24%);
-  background: rgb(20 17 14 / 96%);
-  color: #f0e6d5;
-
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-
-  transform: translate(-50%, 8px);
-
-  transition:
-    opacity 220ms ease,
-    transform 220ms ease,
-    visibility 220ms ease;
-}
-
-.book-hover-hint-title {
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.book-hover-hint-action {
-  color: #c7b49a;
-  font-size: 10px;
-  white-space: nowrap;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .featured-book-hotspot:hover .book-hover-hint {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
-  }
-}
-
-
-/* =========================================
-   MASK ORIGINAL BOOK IN THE PHOTOGRAPH
-========================================= */
+   ========================================= */
 
 .featured-book-mask {
   position: absolute;
@@ -447,63 +223,197 @@
 
 
 /* =========================================
-   PAGE DARKENING TRANSITION
-========================================= */
-
-/*
-  This layer darkens the introduction and shelf
-  while the book is travelling to the centre.
-*/
+   PAGE DARKENING / GOLDEN TRANSITION
+   ========================================= */
 
 .book-flight-backdrop {
   position: fixed;
   inset: 0;
   z-index: 999;
-  background: #080706;
+
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* Golden atmospheric mist */
+
+.book-flight-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+
+  background:
+    radial-gradient(
+      ellipse at 45% 40%,
+      rgba(255, 196, 91, 0.25),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 65% 65%,
+      rgba(224, 155, 54, 0.2),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 30% 70%,
+      rgba(255, 224, 158, 0.16),
+      transparent 35%
+    );
+
+  filter: blur(35px);
+  animation: golden-mist-drift 1.5s ease-out forwards;
+}
+
+/* Particle container */
+
+.golden-particle-burst {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.golden-particle {
+  position: absolute;
+
+  left: var(--burst-x);
+  top: var(--burst-y);
+
+  width: var(--particle-size);
+  height: var(--particle-size);
+
+  border-radius: 50%;
+  background: #fff0bd;
   opacity: 0;
-  pointer-events: none;
-  animation: surroundings-darken var(--flight-duration) linear forwards;
+
+  box-shadow:
+    0 0 5px 2px rgba(255, 235, 175, 0.95),
+    0 0 14px 5px rgba(255, 185, 65, 0.8),
+    0 0 26px 8px rgba(218, 139, 34, 0.35);
+
+  animation:
+    golden-spark-scatter
+    1300ms
+    cubic-bezier(0.18, 0.65, 0.3, 1)
+    var(--particle-delay)
+    both;
+
+  will-change: transform, opacity;
 }
 
-@keyframes surroundings-darken {
-  from {
+.golden-particle-0 {
+  background: #fff8df;
+
+  box-shadow:
+    0 0 7px 3px rgba(255, 244, 205, 1),
+    0 0 20px 7px rgba(255, 190, 75, 0.9);
+}
+
+.golden-particle-1 {
+  background: #ffc65e;
+}
+
+.golden-particle-2 {
+  background: #fff0b7;
+}
+
+.golden-particle-3 {
+  width: calc(var(--particle-size) * 0.7);
+  height: calc(var(--particle-size) * 2.5);
+  border-radius: 50%;
+  background: #ffd985;
+}
+
+@keyframes golden-spark-scatter {
+  0% {
     opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      translate(0, 0)
+      scale(0.2);
   }
 
-  to {
-    opacity: 0.94;
+  12% {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      translate(
+        calc(var(--particle-x) * 0.12),
+        calc(var(--particle-y) * 0.12)
+      )
+      scale(1.3);
+  }
+
+  70% {
+    opacity: 0.9;
+    transform:
+      translate(-50%, -50%)
+      translate(
+        calc(var(--particle-x) * 0.75),
+        calc(var(--particle-y) * 0.75)
+      )
+      scale(0.85);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      translate(
+        var(--particle-x),
+        var(--particle-y)
+      )
+      scale(0.1);
+  }
+}
+
+@keyframes golden-mist-drift {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.35) translateY(-3%);
   }
 }
 
 
 /* =========================================
    FLYING BOOK CONTAINER
-========================================= */
+   ========================================= */
 
 .book-flight-layer {
   position: fixed;
-  z-index: 1000;
-  left: 50%;
-  top: 50%;
-
+  z-index: 100;
+  left: var(--target-x);
+  top: var(--target-y);
   width: var(--book-width);
   height: var(--book-height);
-
-  perspective: 1400px;
-  transform-style: preserve-3d;
-  transform-origin: center center;
   pointer-events: none;
+  perspective: 1600px;
 
-animation: book-journey
-  var(--flight-duration)
-  cubic-bezier(0.22, 0.62, 0.28, 1)
-  both;
+  transform: translate(-50%, -50%);
+
+  /* This was missing: it makes the book travel. */
+  animation:
+    book-journey
+    var(--flight-duration)
+    cubic-bezier(0.22, 0.62, 0.28, 1)
+    both;
+
+  will-change: transform;
 }
-
 
 /* =========================================
    3D HARDCOVER
-========================================= */
+   ========================================= */
 
 .book-3d {
   position: relative;
@@ -512,10 +422,12 @@ animation: book-journey
 
   transform-style: preserve-3d;
   transform-origin: center center;
-animation: book-turn
-  var(--flight-duration)
-  cubic-bezier(0.22, 0.62, 0.28, 1)
-  both;
+
+  animation:
+    book-turn
+    var(--flight-duration)
+    cubic-bezier(0.22, 0.62, 0.28, 1)
+    both;
 }
 
 .book-face {
@@ -526,94 +438,39 @@ animation: book-turn
 
 
 /* =========================================
-   FRONT COVER
-========================================= */
+   FRONT COVER SHELL
+   Cover design is owned by Cover.css.
+   ========================================= */
 
 .book-front {
   inset: 0;
 
-  background:
-    linear-gradient(
-      90deg,
-      rgb(0 0 0 / 38%),
-      transparent 12%,
-      transparent 90%,
-      rgb(255 220 170 / 12%)
-    ),
-    linear-gradient(
-      135deg,
-      #61432e 0%,
-      #382319 48%,
-      #25170f 100%
-    );
-
-  border: 1px solid #9b7650;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
 
   box-shadow:
-    inset 4px 0 10px rgb(0 0 0 / 36%),
-    inset -2px 0 4px rgb(255 224 183 / 12%);
+    inset 4px 0 10px rgb(0 0 0 / 24%),
+    inset -2px 0 4px rgb(255 224 183 / 8%);
 
-  transform: translateZ(15px);
+  transform: translateZ(0);
 }
 
-.cover-frame {
-  position: absolute;
-  inset: 12px;
+/* The shared Cover component fills the physical shell. */
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 10% 7%;
-
-  border: 1px solid rgb(218 183 131 / 45%);
-  color: #ead1a7;
-  text-align: center;
-}
-
-.cover-edition,
-.cover-bottom {
-  font-size: clamp(6px, 0.8vw, 9px);
-  letter-spacing: 0.15em;
-  line-height: 1.7;
-}
-
-.cover-title {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(19px, 3.2vw, 38px);
-  line-height: 1.4;
-  letter-spacing: 0.04em;
-}
-
-.cover-title span:last-child {
-  font-size: 0.68em;
-}
-
-.cover-ornament {
-  font-size: 24px;
-  color: #c5a071;
-}
-
-.cover-divider {
-  width: 36%;
-  height: 1px;
-  background: #c5a071;
-}
-
-.cover-subtitle {
-  font-size: clamp(7px, 1vw, 11px);
-  letter-spacing: 0.16em;
+.book-front > .cover-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
 }
 
 
 /* =========================================
    BACK COVER
-========================================= */
+   ========================================= */
 
 .book-back {
   inset: 0;
@@ -633,7 +490,7 @@ animation: book-turn
 
 /* =========================================
    BOOK SPINE / BINDING
-========================================= */
+   ========================================= */
 
 .book-spine {
   top: 0;
@@ -674,7 +531,7 @@ animation: book-turn
 
 /* =========================================
    PAGE BLOCK
-========================================= */
+   ========================================= */
 
 .book-pages {
   top: 3px;
@@ -699,7 +556,7 @@ animation: book-turn
 
 /* =========================================
    TOP AND BOTTOM EDGES
-========================================= */
+   ========================================= */
 
 .book-top,
 .book-bottom {
@@ -724,58 +581,53 @@ animation: book-turn
 
 /* =========================================
    BOOK MOVEMENT
-========================================= */
-
-/*
-  Stage 1: book starts small at the shelf.
-  Stage 2: it pulls forward and expands.
-  Stage 3: it approaches the centre.
-  Stage 4: it settles at full size.
-*/
+   Current destination: viewport centre.
+   Geometry will be updated in the next phase.
+   ========================================= */
 
 @keyframes book-journey {
   from {
-    opacity: 1;
     transform:
-      translate(-50%, -50%)
-      translate3d(var(--flight-x), var(--flight-y), 0)
-      scale(var(--start-scale-x), var(--start-scale-y));
+      translate(
+        calc(-50% + var(--flight-x)),
+        calc(-50% + var(--flight-y))
+      )
+      scale(var(--start-scale));
   }
 
   to {
-    opacity: 1;
     transform:
       translate(-50%, -50%)
-      translate3d(0, 0, 0)
-      scale(1, 1);
+      scale(1);
   }
 }
 
 /* =========================================
    BOOK ROTATION
-========================================= */
-
-/*
-  The spine is visible at first.
-  The front cover turns gradually toward the viewer.
-*/
+   ========================================= */
 
 @keyframes book-turn {
   from {
-    transform: rotateY(-78deg) rotateZ(-4deg);
+    transform:
+      rotateY(-78deg)
+      rotateZ(-4deg);
   }
 
   to {
-    transform: rotateY(0deg) rotateZ(0deg);
+    transform:
+      rotateY(0deg)
+      rotateZ(0deg);
   }
 }
 
+
 /* =========================================
    SHELF CAPTION
-========================================= */
+   ========================================= */
 
 .bookshelf-caption {
   margin: 13px 0 0;
+
   color: rgb(235 225 211 / 48%);
   text-align: center;
   font-size: 11px;
@@ -783,457 +635,6 @@ animation: book-turn
 }
 
 
-/* =========================================
-   RESPONSIVE STYLES
-========================================= */
-
-@media (max-width: 680px) {
-  .bookshelf-scene {
-    max-width: 520px;
-  }
-
-  .bookshelf-caption {
-    margin-top: 9px;
-    font-size: 10px;
-  }
-
-  .book-hover-hint {
-    display: none;
-  }
-
-  .cover-frame {
-    inset: 7px;
-  }
-
-  .cover-title {
-    gap: 8px;
-  }
-
-  .book-spine span {
-    font-size: 8px;
-  }
-}
-
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .book-flight-backdrop,
-  .book-flight-layer,
-  .book-3d {
-    animation-duration: 400ms;
-  }
-
-  .book-light-sweep,
-  .book-hover-hint {
-    transition: none;
-  }
-}
-
-/* Match the animated cover's layout to Cover.jsx */
-
-.book-flight-layer .book-front {
-  overflow: hidden;
-}
-
-.book-flight-layer .book-front .cover-page {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  padding: 12px;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.book-flight-layer .book-front .cover-frame {
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-}
-
-
-/* =========================================
-   FLYING BOOK CONTAINER
-========================================= */
-
-.book-flight-layer {
-  position: fixed;
-  z-index: 1000;
-  left: 50%;
-  top: 50%;
-
-  width: var(--book-width);
-  height: var(--book-height);
-
-  perspective: 1400px;
-  transform-style: preserve-3d;
-  transform-origin: center center;
-  pointer-events: none;
-
-animation: book-journey
-  var(--flight-duration)
-  cubic-bezier(0.22, 0.62, 0.28, 1)
-  both;
-}
-
-
-/* =========================================
-   3D HARDCOVER
-========================================= */
-
-.book-3d {
-  position: relative;
-  width: 100%;
-  height: 100%;
-
-  transform-style: preserve-3d;
-  transform-origin: center center;
-animation: book-turn
-  var(--flight-duration)
-  cubic-bezier(0.22, 0.62, 0.28, 1)
-  both;
-}
-
-.book-face {
-  position: absolute;
-  overflow: hidden;
-  backface-visibility: hidden;
-}
-
-
-/* =========================================
-   FRONT COVER
-========================================= */
-
-.book-front {
-  inset: 0;
-
-  background:
-    linear-gradient(
-      90deg,
-      rgb(0 0 0 / 38%),
-      transparent 12%,
-      transparent 90%,
-      rgb(255 220 170 / 12%)
-    ),
-    linear-gradient(
-      135deg,
-      #61432e 0%,
-      #382319 48%,
-      #25170f 100%
-    );
-
-  border: 1px solid #9b7650;
-
-  box-shadow:
-    inset 4px 0 10px rgb(0 0 0 / 36%),
-    inset -2px 0 4px rgb(255 224 183 / 12%);
-
-  transform: translateZ(15px);
-}
-
-.cover-frame {
-  position: absolute;
-  inset: 12px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 10% 7%;
-
-  border: 1px solid rgb(218 183 131 / 45%);
-  color: #ead1a7;
-  text-align: center;
-}
-
-.cover-edition,
-.cover-bottom {
-  font-size: clamp(6px, 0.8vw, 9px);
-  letter-spacing: 0.15em;
-  line-height: 1.7;
-}
-
-.cover-title {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(19px, 3.2vw, 38px);
-  line-height: 1.4;
-  letter-spacing: 0.04em;
-}
-
-.cover-title span:last-child {
-  font-size: 0.68em;
-}
-
-.cover-ornament {
-  font-size: 24px;
-  color: #c5a071;
-}
-
-.cover-divider {
-  width: 36%;
-  height: 1px;
-  background: #c5a071;
-}
-
-.cover-subtitle {
-  font-size: clamp(7px, 1vw, 11px);
-  letter-spacing: 0.16em;
-}
-
-
-/* =========================================
-   BACK COVER
-========================================= */
-
-.book-back {
-  inset: 0;
-
-  background:
-    linear-gradient(
-      135deg,
-      #382319,
-      #21140d
-    );
-
-  border: 1px solid #755137;
-
-  transform: rotateY(180deg) translateZ(15px);
-}
-
-
-/* =========================================
-   BOOK SPINE / BINDING
-========================================= */
-
-.book-spine {
-  top: 0;
-  left: -15px;
-  width: 30px;
-  height: 100%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background:
-    linear-gradient(
-      90deg,
-      #160e09,
-      #5a3824 45%,
-      #28180f
-    );
-
-  border: 1px solid #805638;
-
-  box-shadow:
-    inset 3px 0 5px rgb(0 0 0 / 55%),
-    inset -2px 0 3px rgb(255 220 170 / 12%);
-
-  transform: rotateY(-90deg);
-}
-
-.book-spine span {
-  writing-mode: vertical-rl;
-
-  font-family: 'Playfair Display', serif;
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  color: #e4c18b;
-}
-
-
-/* =========================================
-   PAGE BLOCK
-========================================= */
-
-.book-pages {
-  top: 3px;
-  right: -13px;
-  width: 26px;
-  height: calc(100% - 6px);
-
-  background:
-    repeating-linear-gradient(
-      180deg,
-      #e7d8bc 0,
-      #e7d8bc 2px,
-      #c9b897 3px,
-      #f0e4cc 4px
-    );
-
-  border: 1px solid #a9936f;
-
-  transform: rotateY(90deg);
-}
-
-
-/* =========================================
-   TOP AND BOTTOM EDGES
-========================================= */
-
-.book-top,
-.book-bottom {
-  left: 0;
-  width: 100%;
-  height: 30px;
-
-  background: #4a2e1d;
-  border: 1px solid #775239;
-}
-
-.book-top {
-  top: -15px;
-  transform: rotateX(90deg);
-}
-
-.book-bottom {
-  bottom: -15px;
-  transform: rotateX(-90deg);
-}
-
-
-/* =========================================
-   BOOK MOVEMENT
-========================================= */
-
-/*
-  Stage 1: book starts small at the shelf.
-  Stage 2: it pulls forward and expands.
-  Stage 3: it approaches the centre.
-  Stage 4: it settles at full size.
-*/
-
-@keyframes book-journey {
-  from {
-    opacity: 1;
-    transform:
-      translate(-50%, -50%)
-      translate3d(var(--flight-x), var(--flight-y), 0)
-      scale(var(--start-scale-x), var(--start-scale-y));
-  }
-
-  to {
-    opacity: 1;
-    transform:
-      translate(-50%, -50%)
-      translate3d(0, 0, 0)
-      scale(1, 1);
-  }
-}
-
-/* =========================================
-   BOOK ROTATION
-========================================= */
-
-/*
-  The spine is visible at first.
-  The front cover turns gradually toward the viewer.
-*/
-
-@keyframes book-turn {
-  from {
-    transform: rotateY(-78deg) rotateZ(-4deg);
-  }
-
-  to {
-    transform: rotateY(0deg) rotateZ(0deg);
-  }
-}
-
-/* =========================================
-   SHELF CAPTION
-========================================= */
-
-.bookshelf-caption {
-  margin: 13px 0 0;
-  color: rgb(235 225 211 / 48%);
-  text-align: center;
-  font-size: 11px;
-  letter-spacing: 0.035em;
-}
-
-
-/* =========================================
-   RESPONSIVE STYLES
-========================================= */
-
-@media (max-width: 680px) {
-  .bookshelf-scene {
-    max-width: 520px;
-  }
-
-  .bookshelf-caption {
-    margin-top: 9px;
-    font-size: 10px;
-  }
-
-  .book-hover-hint {
-    display: none;
-  }
-
-  .cover-frame {
-    inset: 7px;
-  }
-
-  .cover-title {
-    gap: 8px;
-  }
-
-  .book-spine span {
-    font-size: 8px;
-  }
-}
-
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .book-flight-backdrop,
-  .book-flight-layer,
-  .book-3d {
-    animation-duration: 400ms;
-  }
-
-  .book-light-sweep,
-  .book-hover-hint {
-    transition: none;
-  }
-}
-
-/* Match the animated cover's layout to Cover.jsx */
-
-.book-flight-layer .book-front {
-  overflow: hidden;
-}
-
-.book-flight-layer .book-front .cover-page {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  padding: 12px;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.book-flight-layer .book-front .cover-frame {
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-}
 /* =========================================
    OPENING SCENE DISSOLUTION
    ========================================= */
@@ -1243,7 +644,12 @@ html.golden-dissolve .opening-intro,
 html.golden-dissolve .portfolio-footer,
 html.golden-dissolve .bookshelf-frame,
 html.golden-dissolve .bookshelf-caption {
-  animation: content-scatter-away 950ms cubic-bezier(0.2, 0.65, 0.3, 1) forwards;
+  animation:
+    content-scatter-away
+    950ms
+    cubic-bezier(0.2, 0.65, 0.3, 1)
+    forwards;
+
   pointer-events: none;
   will-change: opacity, transform, filter;
 }
@@ -1287,150 +693,62 @@ html.golden-dissolve .bookshelf-caption {
 
   100% {
     opacity: 0;
+
     transform:
-      translate3d(var(--scatter-x, 20px), var(--scatter-y, -20px), 0)
+      translate3d(
+        var(--scatter-x, 20px),
+        var(--scatter-y, -20px),
+        0
+      )
       scale(0.94);
+
     filter: blur(9px);
   }
 }
 
+
 /* =========================================
-   GOLDEN PARTICLE SCATTER
+   RESPONSIVE STYLES
    ========================================= */
 
-.book-flight-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  overflow: hidden;
-  pointer-events: none;
-  background: transparent;
-}
-
-.book-flight-backdrop::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-
-  background:
-    radial-gradient(ellipse at 45% 40%,
-      rgba(255, 196, 91, 0.25), transparent 35%),
-    radial-gradient(ellipse at 65% 65%,
-      rgba(224, 155, 54, 0.2), transparent 40%),
-    radial-gradient(ellipse at 30% 70%,
-      rgba(255, 224, 158, 0.16), transparent 35%);
-
-  filter: blur(35px);
-  animation: golden-mist-drift 1.5s ease-out forwards;
-}
-
-.golden-particle-burst {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.golden-particle {
-  position: absolute;
-
-  left: var(--burst-x);
-  top: var(--burst-y);
-
-  width: var(--particle-size);
-  height: var(--particle-size);
-
-  border-radius: 50%;
-  background: #fff0bd;
-  opacity: 0;
-
-  box-shadow:
-    0 0 5px 2px rgba(255, 235, 175, 0.95),
-    0 0 14px 5px rgba(255, 185, 65, 0.8),
-    0 0 26px 8px rgba(218, 139, 34, 0.35);
-
-  animation:
-    golden-spark-scatter
-    1300ms
-    cubic-bezier(0.18, 0.65, 0.3, 1)
-    var(--particle-delay)
-    both;
-
-  will-change: transform, opacity;
-}
-
-.golden-particle-0 {
-  background: #fff8df;
-  box-shadow:
-    0 0 7px 3px rgba(255, 244, 205, 1),
-    0 0 20px 7px rgba(255, 190, 75, 0.9);
-}
-
-.golden-particle-1 {
-  background: #ffc65e;
-}
-
-.golden-particle-2 {
-  background: #fff0b7;
-}
-
-.golden-particle-3 {
-  width: calc(var(--particle-size) * 0.7);
-  height: calc(var(--particle-size) * 2.5);
-  border-radius: 50%;
-  background: #ffd985;
-}
-
-@keyframes golden-spark-scatter {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) translate(0, 0) scale(0.2);
+@media (max-width: 680px) {
+  .bookshelf-scene {
+    max-width: 520px;
   }
 
-  12% {
-    opacity: 1;
-    transform:
-      translate(-50%, -50%)
-      translate(
-        calc(var(--particle-x) * 0.12),
-        calc(var(--particle-y) * 0.12)
-      )
-      scale(1.3);
+  .bookshelf-caption {
+    margin-top: 9px;
+    font-size: 10px;
   }
 
-  70% {
-    opacity: 0.9;
-    transform:
-      translate(-50%, -50%)
-      translate(
-        calc(var(--particle-x) * 0.75),
-        calc(var(--particle-y) * 0.75)
-      )
-      scale(0.85);
+  .book-hover-hint {
+    display: none;
   }
 
-  100% {
-    opacity: 0;
-    transform:
-      translate(-50%, -50%)
-      translate(var(--particle-x), var(--particle-y))
-      scale(0.1);
+  .book-spine span {
+    font-size: 8px;
   }
 }
 
-@keyframes golden-mist-drift {
-  0% {
-    opacity: 0;
-    transform: scale(0.75);
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .book-flight-backdrop::before,
+  .book-flight-layer,
+  .book-3d,
+  .featured-book-mask {
+    animation-duration: 400ms;
   }
 
-  40% {
-    opacity: 1;
-    transform: scale(1.05);
+  .book-light-sweep,
+  .book-hover-hint {
+    transition: none;
   }
 
-  100% {
-    opacity: 0;
-    transform: scale(1.35) translateY(-3%);
+  .golden-particle {
+    animation-duration: 400ms;
   }
 }

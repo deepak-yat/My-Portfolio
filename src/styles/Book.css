@@ -392,3 +392,16 @@
     transition: none;
   }
 }
+
+
+/* Keep the interactive book mounted and measurable before arrival. */
+
+.book-is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.book-is-visible {
+  visibility: visible;
+  pointer-events: auto;
+}

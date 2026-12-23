@@ -1,14 +1,25 @@
+
 /* =========================================
-   COVER — DARK PREMIUM HARDCOVER
-   Matches the bookshelf retrieval animation
+   PREMIUM HARDCOVER — SHARED COVER DESIGN
+   Used by both the flying book and Grabfold.
    ========================================= */
 
 .cover-page {
   position: relative;
+  display: flex;
+  flex-direction: column;
+
   box-sizing: border-box;
-  padding: 12px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  padding: 3%;
   overflow: hidden;
   isolation: isolate;
+
+  container-type: inline-size;
 
   color: #e8d7b4;
 
@@ -26,19 +37,23 @@
     );
 }
 
-/* Fine inset border on the hardcover */
+/* =========================================
+   INSET GOLD FRAME
+   ========================================= */
 
 .cover-frame {
   position: relative;
-  box-sizing: border-box;
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
   min-height: 0;
-  padding: 22px 18px;
+
+  padding: 5.5cqw 4.5cqw;
 
   border: 1px solid rgba(204, 165, 103, 0.55);
 
@@ -51,7 +66,9 @@
     );
 }
 
-/* Top and bottom typography */
+/* =========================================
+   TOP AND BOTTOM TYPOGRAPHY
+   ========================================= */
 
 .cover-topline,
 .cover-bottom {
@@ -61,11 +78,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 2cqw;
+
+  margin: 0;
 
   color: #bca078;
   font-family: 'DM Sans', sans-serif;
-  font-size: 7px;
+  font-size: 1.75cqw;
   font-weight: 500;
   line-height: 1.7;
   letter-spacing: 0.12em;
@@ -81,7 +100,9 @@
   flex-shrink: 0;
 }
 
-/* Main title block */
+/* =========================================
+   FRONT COVER — MAIN CONTENT
+   ========================================= */
 
 .cover-main {
   position: relative;
@@ -92,39 +113,41 @@
   align-items: center;
   text-align: center;
 
+  box-sizing: border-box;
   width: 100%;
   margin: auto 0;
-  padding: 20px 0;
+  padding: 4cqw 0;
 }
 
 .cover-eyebrow {
-  margin: 0 0 22px;
+  margin: 0 0 5.5cqw;
 
   color: #c0a77e;
   font-family: 'DM Sans', sans-serif;
-  font-size: 7px;
+  font-size: 1.75cqw;
   font-weight: 500;
   letter-spacing: 0.15em;
   line-height: 1.8;
 }
 
-/* Keep the title visually consistent with the flying book */
+/* Main title */
 
 .cover-main .cover-title {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
+  gap: 2.25cqw;
 
   width: 100%;
   margin: 0;
 
   color: #f0dfbd;
   font-family: 'Playfair Display', serif;
-  font-size: clamp(25px, 5.2vw, 42px);
+  font-size: 10.5cqw;
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: 0.025em;
+
   overflow-wrap: anywhere;
 }
 
@@ -141,25 +164,25 @@
   line-height: 1.5;
 }
 
-/* Decorative star */
+/* Decorative ornament */
 
 .cover-ornament {
   display: block;
-  margin-top: 24px;
+  margin-top: 6cqw;
 
   color: #c9a66e;
-  font-size: 21px;
+  font-size: 5.25cqw;
   line-height: 1;
 }
 
 /* Gold divider */
 
 .cover-divider {
-  width: 58px;
+  width: 14.5cqw;
   height: 1px;
   flex-shrink: 0;
 
-  margin: 19px 0 16px;
+  margin: 4.75cqw 0 4cqw;
 
   background: linear-gradient(
     90deg,
@@ -176,52 +199,12 @@
 
   color: #d0b58b;
   font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
+  font-size: 2cqw;
   font-weight: 400;
   letter-spacing: 0.2em;
   line-height: 1.8;
 }
 
-/* Small-screen adjustments */
-
-@media (max-width: 480px) {
-  .cover-page {
-    padding: 8px;
-  }
-
-  .cover-frame {
-    padding: 16px 11px;
-  }
-
-  .cover-topline,
-  .cover-bottom {
-    font-size: 6px;
-    letter-spacing: 0.08em;
-  }
-
-  .cover-eyebrow {
-    font-size: 6px;
-    letter-spacing: 0.1em;
-  }
-
-  .cover-main .cover-title {
-    font-size: clamp(23px, 6vw, 32px);
-  }
-
-  .cover-ornament {
-    margin-top: 18px;
-    font-size: 18px;
-  }
-
-  .cover-divider {
-    margin: 15px 0 12px;
-  }
-
-  .cover-subtitle {
-    font-size: 7px;
-    letter-spacing: 0.12em;
-  }
-}
 /* =========================================
    INSIDE FRONT COVER
    ========================================= */
@@ -233,7 +216,11 @@
       rgba(131, 91, 48, 0.16),
       transparent 65%
     ),
-    linear-gradient(145deg, #2b2016, #19110b);
+    linear-gradient(
+      145deg,
+      #2b2016,
+      #19110b
+    );
 }
 
 .cover-inside .cover-frame {
@@ -245,54 +232,64 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
+
   flex: 1;
-  padding: 18px 8px;
+  min-height: 0;
+
+  padding: 4cqw 2cqw;
 }
 
 .inside-cover-ornament {
-  margin-bottom: 24px;
+  margin-bottom: 5cqw;
+
   color: #c9a66e;
-  font-size: 24px;
+  font-size: 5.5cqw;
 }
 
 .inside-cover-eyebrow {
-  margin: 0 0 16px;
+  margin: 0 0 3.5cqw;
+
   color: #bca078;
   font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
+  font-size: 1.85cqw;
   letter-spacing: 0.17em;
 }
 
 .inside-cover-title {
   margin: 0;
+
   color: #f0dfbd;
   font-family: 'Playfair Display', serif;
-  font-size: clamp(23px, 4vw, 34px);
+  font-size: 7.5cqw;
   font-weight: 500;
   line-height: 1.25;
 }
 
 .inside-cover-divider {
-  width: 48px;
+  width: 12cqw;
   height: 1px;
-  margin: 22px 0;
+
+  margin: 5cqw 0;
+
   background: #c9a66e;
 }
 
 .inside-cover-description {
   max-width: 95%;
   margin: 0;
+
   color: #d0c0a5;
   font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
+  font-size: 2.5cqw;
   line-height: 1.9;
 }
 
 .inside-cover-signature {
-  margin: 24px 0 0;
+  margin: 5cqw 0 0;
+
   color: #c9a66e;
   font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
+  font-size: 2.25cqw;
   letter-spacing: 0.12em;
 }
 
@@ -307,7 +304,11 @@
       rgba(131, 91, 48, 0.12),
       transparent 70%
     ),
-    linear-gradient(145deg, #21170f, #130e09);
+    linear-gradient(
+      145deg,
+      #21170f,
+      #130e09
+    );
 }
 
 .cover-page.cover-back .cover-frame {
@@ -323,123 +324,57 @@
 
 .back-cover-symbol {
   display: block;
-  margin-bottom: 24px;
+  margin-bottom: 5cqw;
+
   color: #c9a66e;
   font-family: 'Playfair Display', serif;
-  font-size: 38px;
+  font-size: 9cqw;
 }
 
 .back-cover-quote {
   margin: 0;
+
   color: #e8d7b4;
   font-family: 'Playfair Display', serif;
-  font-size: clamp(16px, 3vw, 23px);
+  font-size: 5.5cqw;
   font-style: italic;
   line-height: 1.6;
 }
 
 .back-cover-divider {
-  width: 45px;
+  width: 11cqw;
   height: 1px;
-  margin: 24px auto;
+
+  margin: 5cqw auto;
+
   background: #c9a66e;
 }
 
 .back-cover-caption {
   margin: 0;
+
   color: #bca078;
   font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
+  font-size: 1.9cqw;
   letter-spacing: 0.16em;
   line-height: 2;
 }
 
 /* =========================================
-   COVER STYLE OVERRIDE PROTECTION
+   SMALL COVER WIDTH SAFETY
    ========================================= */
 
-.grabfold-page-content .cover-page {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+@container (max-width: 180px) {
+  .cover-frame {
+    padding: 5cqw 3.5cqw;
+  }
 
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
+  .cover-main .cover-title {
+    font-size: 10cqw;
+  }
 
-  box-sizing: border-box;
-  padding: 12px;
-
-  overflow: hidden;
-  isolation: isolate;
-
-  color: #e8d7b4;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 35%,
-      rgba(131, 91, 48, 0.2),
-      transparent 58%
-    ),
-    linear-gradient(
-      145deg,
-      #382719 0%,
-      #24180f 45%,
-      #17100b 100%
-    );
-}
-
-.grabfold-page-content .cover-page .cover-frame {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-
-  box-sizing: border-box;
-  padding: 22px 18px;
-
-  border: 1px solid rgba(204, 165, 103, 0.55);
-
-  background:
-    linear-gradient(
-      115deg,
-      rgba(255, 255, 255, 0.045),
-      transparent 35%,
-      rgba(0, 0, 0, 0.12)
-    );
-}
-
-/* Keep the animated and interactive covers consistent. */
-
-.book-flight-layer .book-front .cover-page {
-  width: 100%;
-  height: 100%;
-  padding: 12px;
-  box-sizing: border-box;
-  background:
-    radial-gradient(
-      ellipse at 50% 35%,
-      rgba(131, 91, 48, 0.2),
-      transparent 58%
-    ),
-    linear-gradient(
-      145deg,
-      #382719 0%,
-      #24180f 45%,
-      #17100b 100%
-    );
-}
-
-.book-flight-layer .book-front .cover-frame {
-  position: relative;
-  inset: auto;
-  width: 100%;
-  height: 100%;
-  padding: 22px 18px;
-  box-sizing: border-box;
+  .cover-topline,
+  .cover-bottom {
+    letter-spacing: 0.07em;
+  }
 }
