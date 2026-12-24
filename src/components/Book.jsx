@@ -6,6 +6,10 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import '../styles/Book.css';
 import '../styles/Cover.css';
 
+
+import Expertise from './Expertise';
+import AboutMe from './AboutMe';
+import AuthorPortrait from './AuthorPortrait';
 import Cover from './Cover';
 import Contents from './Contents';
 import Introduction from './Introduction';
@@ -85,7 +89,7 @@ const handleBookClick = (event) => {
 >
         <GrabfoldBook
           ref={bookRef}
-          sheets={2}
+          sheets={5}
 pageRatio={400 / 540}
 fit="width"
 layout="auto"
@@ -120,21 +124,84 @@ return (
 </div>
 );
 }
-            if (page.sheet === 0 && page.kind === 'front') {
-              return (
-                <div className="grabfold-page-content">
-                  <Contents />
-                </div>
-              );
-            }
 
-            if (page.sheet === 0 && page.kind === 'back') {
-              return (
-                <div className="grabfold-page-content">
-                  <Introduction />
-                </div>
-              );
-            }
+// Portrait page
+if (page.sheet === 0 && page.kind === 'front') {
+  return (
+    <div className="grabfold-page-content">
+      <AuthorPortrait />
+    </div>
+  );
+}
+
+// Blank back of portrait
+if (page.sheet === 0 && page.kind === 'back') {
+  return <div className="grabfold-page-content blank-book-page" />;
+}
+
+// Table of Contents
+if (page.sheet === 1 && page.kind === 'front') {
+  return (
+    <div className="grabfold-page-content contents-page-shell">
+      <Contents />
+    </div>
+  );
+}
+
+// Blank back of Contents
+if (page.sheet === 1 && page.kind === 'back') {
+  return <div className="grabfold-page-content blank-book-page" />;
+}
+
+// About Me
+if (page.sheet === 2 && page.kind === 'front') {
+  return (
+    <div className="grabfold-page-content">
+      <AboutMe />
+    </div>
+  );
+}
+
+// Back of About Me
+if (page.sheet === 2 && page.kind === 'back') {
+  return (
+    <div className="grabfold-page-content">
+      <AboutMe variant="back" />
+    </div>
+  );
+}
+// About Me — additional page
+if (page.sheet === 3 && page.kind === 'front') {
+  return (
+    <div className="grabfold-page-content">
+      <AboutMe variant="continued" />
+    </div>
+  );
+}
+
+// Blank reverse of additional About Me page
+if (page.sheet === 3 && page.kind === 'back') {
+  return (
+    <div className="grabfold-page-content blank-book-page" />
+  );
+}
+
+// Expertise — front
+if (page.sheet === 4 && page.kind === 'front') {
+  return (
+    <div className="grabfold-page-content">
+      <Expertise variant="front" />
+    </div>
+  );
+}
+
+if (page.sheet === 4 && page.kind === 'back') {
+  return (
+    <div className="grabfold-page-content">
+      <Expertise variant="back" />
+    </div>
+  );
+}
 
             return (
               <div className="grabfold-page-content">
